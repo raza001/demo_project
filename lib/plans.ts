@@ -16,3 +16,13 @@ export function searchPlans(list: Plan[], text: string): Plan[] {
 export function monthlyTotal(list: Plan[]): number {
   return list.reduce((sum, p) => sum + p.monthly, 0);
 }
+
+/** A year costs 10 monthly payments (12 months, 2 free). Refuses negative prices. */
+export function yearlyPrice(monthly: number): number {
+  if (monthly < 0) throw new Error('Monthly price must not be negative');
+  return monthly * 10;
+}
+
+export function yearlyTotal(list: Plan[]): number {
+  return list.reduce((sum, p) => sum + yearlyPrice(p.monthly), 0);
+}

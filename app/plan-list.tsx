@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { monthlyTotal, plans, searchPlans } from '../lib/plans.ts';
+import { monthlyTotal, plans, searchPlans, yearlyPrice, yearlyTotal } from '../lib/plans.ts';
 
 export function PlanList() {
   const [text, setText] = useState('');
@@ -14,10 +14,11 @@ export function PlanList() {
           <li key={p.id}>
             <span><strong>{p.name}</strong><small>{p.use}</small></span>
             <span>${p.monthly} a month</span>
+            <span>${yearlyPrice(p.monthly)} a year</span>
           </li>
         ))}
       </ul>
-      <p className="total"><span>All plans shown</span><span>${monthlyTotal(found)} a month</span></p>
+      <p className="total"><span>All plans shown</span><span>${monthlyTotal(found)} a month</span><span>${yearlyTotal(found)} a year</span></p>
     </>
   );
 }
